@@ -171,7 +171,7 @@ Las conversaciones respecto a la escritura del código, explicación del código
 
 **b) Cómo usé la información entregada por la IA:**
 
-La información utilizada por la IA se utilizó directamente para la elaboración del código de la modelación, para agilizar la revisión bibliográfica, para resumir información y establecer conexiones entre papers diferentes, para la construcción de tablas de resultados en el formato correcto para el README.md.
+La información utilizada por la IA se utilizó directamente para la elaboración del código de la modelación, para agilizar la revisión bibliográfica, para resumir información y establecer conexiones entre papers diferentes, para la construcción de tablas de resultados en el formato correcto para el README.md. IAs como Claude ayudan enormemente el día de hoy a quienes no tienen la habilidad computacional/informática suficiente a plasmar ideas o concretar proyectos que antes no podían realizarse por la limitación tecnológica. Además, facilita el trabajo en gran medida al ser capaz de transcribir conversaciones enteras, actualizar directamente el repositorio, revisión de texto y de código, entre otras muchas funciones que antes debían ser realizadas 100% de forma manual.
 
 **c) Reflexión:**
 
