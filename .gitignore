@@ -70,3 +70,22 @@ resultados/
 # Generated figures
 figures/*
 !figures/.gitkeep
+
+# Proyecto P02 (pseudo-2D): se suben las figuras, los resultados y el esquema físico.
+# Estas reglas van al final para que tengan prioridad sobre las anteriores.
+!figures/p02_*
+!resultados/
+resultados/*
+!resultados/p02_*
+!img/
+!img/**
+
+# No se entregan: plantilla LaTeX del informe (no hay informe en PDF), su .zip y un script de práctica.
+informe/
+informe_P02_latex.zip
+tutoriales/mi_corrida.py
+
+# Se suben los subagentes de Claude usados en el proyecto (declaración de IA), no la configuración local.
+!.claude/
+.claude/*
+!.claude/agents/
