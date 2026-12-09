@@ -154,31 +154,55 @@ El modelo pseudo 2D se sustenta en la función "correr_segmento()" dada en carpe
 
 Las ecuaciones utilizadas por la función correr segmento son:
 
-1) c̄ = Σ c_k Δx_k / Σ Δx_k, esta ecuación representa la concentración promedio dentro del fieltr; asumiendo el segmento como un reactor CSRT, la concentración promedio es también la concentración del caudal que sale del fieltro
+1) Ecuación que representa la concentración promedio dentro del fieltr; asumiendo el segmento como un reactor CSRT, la concentración promedio es también la concentración del caudal que sale del fieltro
 
-2) A_seg = W · H / Ny, esta ecuación corresponde al área del segmeno
+    c̄ = Σc_k Δx_k / ΣΔx_k
+
+2) Ecuación que corresponde al área del segmeno
+
+    A_seg = W · H / Ny
     
-3) N₀ = −D_eff (c₀ − c_in) / (Δx₀ / 2), esta ecuación corresponde a la Ley de Fick en la cara tanto del canal como del fieltro: representa la difusión del V(V) desde el canal hacia el electrodo poroso
+3) Ecuación que corresponde a la Ley de Fick en la cara tanto del canal como del fieltro: representa la difusión del V(V) desde el canal hacia el electrodo poroso
+
+    N₀ = −D_eff (c₀ − c_in) / (Δx₀ / 2) 
     
-4) c_mezcla = (Q_ca c̄ + Q_ch c_in − A_seg N₀) / Q, esta ecuación representa el punto de mezcla de las concentraciones en el nodo a la salida del fieltro
+4) Ecuación que representa el punto de mezcla de las concentraciones en el nodo a la salida del fieltro
+
+    c_mezcla = (Q_ca c̄ + Q_ch c_in − A_seg N₀) / Q,
     
-5) Q_ca (c_in − c̄) + A_seg N₀ = −i A_seg / F, con esta ecuación representa el balance del electorlito consumido en la descarga y permite evaluar el error de Farday
+5) Ecuación que representa el balance del electorlito consumido en la descarga y permite evaluar el error de Farday
+
+    Q_ca (c_in − c̄) + A_seg N₀ = −i A_seg / F
 
 Pasando con el lazo en sí, se construyó la función "correr_celda()" que incluye las ecuaciones necesarias para la segmentación del eje vertical en Ny bloques 1D. A continuación, se presentan las ecuaciones en cuestión:
 
-1) c_in,j+1 = c_mezcla,j, esta es la ecuación de acoplamiento presentada al inicio de esta sección; permite la conexión en serie de los Ny segmentos
+1) Tal como se definió al principio de esra sección, la ecuación de acoplamiento presentada al inicio de esta sección; permite la conexión en serie de los Ny segmentos
 
-2) V_j = V = 1,05 V, esta ecuación representa el supuesto de voltaje constante en todos los segmentos del eje vertical (uso de placas conductoras)
+    c_in,j+1 = c_mezcla,j
 
-3) I_total = Σⱼ iⱼ · A_seg, esta ecuación representa la corriente total generada por la celda; depende de la densidad de corriente generada en cada segmento
+2) Ecuación que representa el supuesto de voltaje constante en todos los segmentos del eje vertical (uso de placas conductoras)
 
-4) ī = I_total / (Ny · A_seg), esta ecuación corresponde a la densidad de corriente promedio en la celda
+    V_j = V = 1,05 V
+
+3) Ecuación que representa la corriente total generada por la celda; depende de la densidad de corriente generada en cada segmento
+
+    I_total = Σⱼ iⱼ · A_seg
+
+4) Ecuación que corresponde a la densidad de corriente promedio en la celda
+
+    ī = I_total / (Ny · A_seg)
     
-5) y_j = (j + ½) H / Ny, esta ecuación se utiliza para graficar la densidad de corriente en función de la posición en el eje vertical 
+5) Ecuación que se utiliza para graficar la densidad de corriente en función de la posición en el eje vertical 
 
-6) X_V5 = (c_V5,entrada − c_V5,salida) / c_V5,entrada, esta ecuación representa la conversión del V(V) durante la descarga
+    y_j = (j + ½) H / Ny
 
-7) error total = |Q (c_V5,in − c_V5,out) − Σ(−iⱼ A_seg / F)| / |Σ(−iⱼ A_seg / F)|, tal como se definió en anteriormente, esta ecuación representa el balance de V(V) y corresponde al error de Farday
+6) Ecuación que representa la conversión del V(V) durante la descarga
+
+    X_V5 = (c_V5,entrada − c_V5,salida) / c_V5,entrada
+
+7) Tal como se definió en anteriormente, esta ecuación representa el balance de V(V) y corresponde al error de Farday
+
+    error total = |Q (c_V5,in − c_V5,out) − Σ(−iⱼ A_seg / F)| / |Σ(−iⱼ A_seg / F)|
 
 ## Ecuaciones con la operación galvanostática ##
 
