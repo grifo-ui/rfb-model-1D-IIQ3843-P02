@@ -5,40 +5,44 @@ El sistema físico consiste en una celda de flujo de hidrógeno con vanadio que 
 Dentro del sistema se llevan a cabo dos reacciones químicas, una para la carga y otra para la descarga: dependiendo de cual sea el fenómeno se oxidan y se reducen ciertas especies. En el caso de la carga, la reacción es VO²⁺ + H₂O -> VO₂⁺ + 2H⁺ + e⁻, y es la responable de formar H2 en la AGDL por la reducción de los protones y de la oxidación de V(IV) en V(V). No obstante, tanto el esquema físico mostrado en la sección siguiente como el modelo matemático están pensados desde el punto de vista de las reacciones de descarga: VO₂⁺ + 2H⁺ + e⁻ -> VO²⁺ + H₂O y H₂ -> 2H⁺ + 2e⁻, proceso en que H2 se oxida para la liberación de protones y de los electrones que reducirán V(V) en V(IV).
 
 En cuanto a los supuestos considerados, se toman como base la gran mayoría de Barros et al. y Pino-Muñoz et al., ya que, cada segmento en que se divide el eje Y está modelado como un 1D completo. A continuación, se listan los supuestos de las referencias utilizados por Claude Code en la escritura del código del modelo:
-    1) Celda isotérmica (supuesto "i")^{1}
-    2) La solución es eléctricamente neutra (supuesto "ii" de Barros et al. y "4" de Pino-Muñoz et al.)^{1,2}
-    3) La concentración y los gradientes de potencial solo se modelan en el eje horizontal o espesor (supuesto "v")^{1}
-    4) Cinética de Butler-Volmer con corrección por transferencia de masa en el cátodo (supuesto "viii")^{1}
-    5) Cinética lineal de la oxidación de hidrógeno en el ánodo (supuesto "ix")^{1} 
-    6) El electrolito que ingresa a la celda desde el tanque se reparte entre el fieltro y el canal según la resitencia hidráulica de cada camino (supuesto "x")^{1}
-    7) La convección dentro del plano se trata con una aproximación flujo pistón (supuesto "xi")^{1}
-    8) El agua cruza la membrana, la que a su vez es asumida como selectiva a protones. Sin cruce de vanadio por la membrana (supuesto"xii")^{1}
-    9) El catolisto se asume como un fluido Newtoniano incompresible con densidad y viscosidad constantes (supuesto "xiv")^{1}
-    10) El canal de gas del ánodo es una condición de borde fija, que cuenta con 100% de humedad relativa y saturación líquida cero (supuesto "xvii")^{1}
-    11) Se asume estado estacionario, gradiente constante de agua y cinética lineal para la resolución analítica del sobrepotencial protónico de la ACL (supuesto "xviii")^{1}
+
+1) Celda isotérmica (supuesto "i")^{1}
+2) La solución es eléctricamente neutra (supuesto "ii" de Barros et al. y "4" de Pino-Muñoz et al.)^{1,2}
+3) La concentración y los gradientes de potencial solo se modelan en el eje horizontal o espesor (supuesto "v")^{1}
+4) Cinética de Butler-Volmer con corrección por transferencia de masa en el cátodo (supuesto "viii")^{1}
+5) Cinética lineal de la oxidación de hidrógeno en el ánodo (supuesto "ix")^{1} 
+6) El electrolito que ingresa a la celda desde el tanque se reparte entre el fieltro y el canal según la resitencia hidráulica de cada camino (supuesto "x")^{1}
+7) La convección dentro del plano se trata con una aproximación flujo pistón (supuesto "xi")^{1}
+8) El agua cruza la membrana, la que a su vez es asumida como selectiva a protones. Sin cruce de vanadio por la membrana (supuesto"xii")^{1}
+9) El catolisto se asume como un fluido Newtoniano incompresible con densidad y viscosidad constantes (supuesto "xiv")^{1}
+10) El canal de gas del ánodo es una condición de borde fija, que cuenta con 100% de humedad relativa y saturación líquida cero (supuesto "xvii")^{1}
+11) Se asume estado estacionario, gradiente constante de agua y cinética lineal para la resolución analítica del sobrepotencial protónico de la ACL (supuesto "xviii")^{1}
 
 El supuesto clave del paper de Barros et al. a partir del cual se propone el modelo pseudo 2D es el "xvi", el cual dice que el tanque que contiene al catolito está perfectamente mezclado y tiene la misma concentración que el canal^{1}. Este supuesto deja de ser considerado para la elaboración del modelo físico de este proyecto mediante la división del eje y la variación de la concentración en cada bloque. 
 
 Junto con los supuestos, la IA también utilizó como fundamentos algunas relaciones o supuestos no numerados en la sección que tiene el paper para los supuestos. Esto se enumeran a continuación^{1}:
-    1) La difusividad efectiva se define usando la correlación de Bruggeman para considerar tanto la porosidad y la tortuosidad^{1} 
-    2) Se desprecia la permeabilidad hidráulica a través de la membrana (flujo impulsado por la presión)^{1}
-    3) El flux de agua depende únicamente del gradiente de concentración y del arrastre electro-osmótico^{1}
-    4) En las dos interfases de la membrana se considera que el agua adsorbe y desorbe según los coeficientes de transferencia de masa de cada interfase y la diferencia entre el contenido actual y en equilibrio de agua^{1}
+
+1) La difusividad efectiva se define usando la correlación de Bruggeman para considerar tanto la porosidad y la tortuosidad^{1} 
+2) Se desprecia la permeabilidad hidráulica a través de la membrana (flujo impulsado por la presión)^{1}
+3) El flux de agua depende únicamente del gradiente de concentración y del arrastre electro-osmótico^{1}
+4) En las dos interfases de la membrana se considera que el agua adsorbe y desorbe según los coeficientes de transferencia de masa de cada interfase y la diferencia entre el contenido actual y en equilibrio de agua^{1}
 
 Además de estos, para la modificación característica del pseudo 2D se consideran nuevos supuestos de acuerdo con la programación realizada por Claude Code:
-    1) Se considera mezcla completa dentro de cada uno de los segmentos (cada uno modelado como un 1D completo): homólogo a tener una serie de reactores CSRT que aproximan un reactor de flujo pistón
-    2) Todos los segmentos poseen el mismo voltaje: esto se fundamenta en que los colectores son equipotenciales, permitiendo el desprecio de la caída óhmica en el eje Y
-    3) El acoplamiento de los bloques en el eje Y depende únicamente del movimiento por convección del catolito, es decir, no se consideran: transporte por difusión, transporte por dispersión, corriente iónica ni corriente electrónica
-    4) Difusión de especies disueltas: se considera transporte de V(V) por difusión desde el canal hacia el fieltro y transporte de V(IV) por difusión en el sentido opuesto 
-    5) No se considera intercambio de caudal a lo largo de del eje vertical: la fracciones del catolito que van por el canal y el fieltro se calculan una sola vez y es fija para todos los segmentos
-    6) Suma de flujos molares: en la salida de cada segmento j hay un nodo en el que se suman los flujos molares del canal y del fieltro. Se hace un balance entre lo que entra del canal y del fieltro y lo que el canal cede por difusión
-    7) Condiciones de operación: cada segmento se integra durante 200 segundos hasta alcanzar el estado estacionario y se considera un tanque de 1m^3
-    8) Ándo se asume constante: el sector del ándodo se considera igual para todos los segmentos en que se divide el electrodo en que se reduce V(V) a V(IV). Se justifica con una alimentación en exceso de hidrógeno
-    9) Geometría del serpentín: sólo se considera la geometría real del serpentín en el cálculo de la caída de presión con la que se estima la fracción de catolito que va por el canal. En el modelo programado, el canal se considera recto y paralelo al fieltro
+
+1) Se considera mezcla completa dentro de cada uno de los segmentos (cada uno modelado como un 1D completo): homólogo a tener una serie de reactores CSRT que aproximan un reactor de flujo pistón
+2) Todos los segmentos poseen el mismo voltaje: esto se fundamenta en que los colectores son equipotenciales, permitiendo el desprecio de la caída óhmica en el eje Y
+3) El acoplamiento de los bloques en el eje Y depende únicamente del movimiento por convección del catolito, es decir, no se consideran: transporte por difusión, transporte por dispersión, corriente iónica ni corriente electrónica
+4) Difusión de especies disueltas: se considera transporte de V(V) por difusión desde el canal hacia el fieltro y transporte de V(IV) por difusión en el sentido opuesto 
+5) No se considera intercambio de caudal a lo largo de del eje vertical: la fracciones del catolito que van por el canal y el fieltro se calculan una sola vez y es fija para todos los segmentos
+6) Suma de flujos molares: en la salida de cada segmento j hay un nodo en el que se suman los flujos molares del canal y del fieltro. Se hace un balance entre lo que entra del canal y del fieltro y lo que el canal cede por difusión
+7) Condiciones de operación: cada segmento se integra durante 200 segundos hasta alcanzar el estado estacionario y se considera un tanque de 1m^3
+8) Ándo se asume constante: el sector del ándodo se considera igual para todos los segmentos en que se divide el electrodo en que se reduce V(V) a V(IV). Se justifica con una alimentación en exceso de hidrógeno
+9) Geometría del serpentín: sólo se considera la geometría real del serpentín en el cálculo de la caída de presión con la que se estima la fracción de catolito que va por el canal. En el modelo programado, el canal se considera recto y paralelo al fieltro
 
 # ESQUEMA FÍSICO #
 
-Con la ayuda de Claude Opus 5.5 (Claude Code) se armó el esquema físico del modelo programado: ![Esquema físico del modelo pseudo-2D](img/esquema_fisico.png). Tal como se ve en la figura, se muestran los flujos de catolito a través del canal y del electrodo en el que el vanadio se reduce (transporte de masa); también se muestra el paso de catolito que va por el canal hacia el electrodo, lo que se intensifica a caudales más altos por el crecimiento desigual de la resistencia al movimiento en ambas vías. También se muestra cómo la densidad de corriente va decreciendo al subir por el eje vertical, coherente con la disminución de la concentración por el consumo del catolito. En la expansión del bloque j se representa también la oxidación de H2 en el otro electrodo, considerando también el movimiento de protones y el movimiento de los electrones en dirección al canal externo para luego dirigirse al fieltro en donde se encuentra el vanadio V para ser reducido.
+Con la ayuda de Claude Opus 5.5 (Claude Code) se armó el esquema físico del modelo programado: ![Esquema físico del modelo pseudo-2D](img/esquema_fisico.png) 
+Tal como se ve en la figura, se muestran los flujos de catolito (transporte de masa) a través del canal y del electrodo en el que el vanadio se reduce de V(V) a V(IV); también se muestra el paso de catolito que va por el canal hacia el electrodo, lo que se intensifica a caudales más altos por el crecimiento desigual de la resistencia al movimiento en ambas vías. También se muestra cómo la densidad de corriente va decreciendo al subir por el eje vertical, coherente con la disminución de la concentración por el consumo del catolito. Luego, en la expansión del bloque j se representa también la oxidación de hidrógeno en el otro electrodo, junto con el movimiento de protones y el movimiento de los electrones en dirección al canal externo para después dirigirse al fieltro en donde se encuentra el vanadio V para ser reducido, tal como se comentó anteriormente.
 
 # DESCRIPCIÓN DEL MODELO MATEMÁTICO #
 
@@ -141,37 +145,40 @@ En segundo lugar, también se define en la membrana el potencial iónico de la s
 ## Ecuaciones constituyentes del lazo modificado ##
 
 El modelo pseudo 2D se sustenta en la función "correr_segmento()" dada en carpeta de electroquímica y permite definir cada uno de los Ny segmentos como una celda 1D completa. La función considera los siguientes puntos clave:
-    1) Se utiliza un volumen de tanque de 1m^3 para que sea lo suficientemente grande para asumir que la composición del contenido no cambia
-    2) Se redefine la altura del electrodo poroso (H/Ny) después de crear la celda (H) para asegurarse de que el caudal en todo el sistema sea el mismo (los segmentos comparten caudal) 
-    3) Al cambiar la altura del fieltro por la redefinición, se vuelven a calcular las variables que dependen de la altura
-    4) Se integra durante 200 segundos hasta alcanzar el estado estacionario
-    5) Con esto en cuenta, se calcula la salida de cada uno de los segmentos mediante cinco ecuaciones
+
+1) Se utiliza un volumen de tanque de 1m^3 para que sea lo suficientemente grande para asumir que la composición del contenido no cambia
+2) Se redefine la altura del electrodo poroso (H/Ny) después de crear la celda (H) para asegurarse de que el caudal en todo el sistema sea el mismo (los segmentos comparten caudal) 
+3) Al cambiar la altura del fieltro por la redefinición, se vuelven a calcular las variables que dependen de la altura
+4) Se integra durante 200 segundos hasta alcanzar el estado estacionario
+5) Con esto en cuenta, se calcula la salida de cada uno de los segmentos mediante cinco ecuaciones
 
 Las ecuaciones utilizadas por la función correr segmento son:
-    1) c̄ = Σ c_k Δx_k / Σ Δx_k, esta ecuación representa la concentración promedio dentro del fieltr; asumiendo el segmento como un reactor CSRT, la concentración promedio es también la concentración del caudal que sale del fieltro
 
-    2) A_seg = W · H / Ny, esta ecuación corresponde al área del segmeno
+1) c̄ = Σ c_k Δx_k / Σ Δx_k, esta ecuación representa la concentración promedio dentro del fieltr; asumiendo el segmento como un reactor CSRT, la concentración promedio es también la concentración del caudal que sale del fieltro
+
+2) A_seg = W · H / Ny, esta ecuación corresponde al área del segmeno
     
-    3) N₀ = −D_eff (c₀ − c_in) / (Δx₀ / 2), esta ecuación corresponde a la Ley de Fick en la cara tanto del canal como del fieltro: representa la difusión del V(V) desde el canal hacia el electrodo poroso
+3) N₀ = −D_eff (c₀ − c_in) / (Δx₀ / 2), esta ecuación corresponde a la Ley de Fick en la cara tanto del canal como del fieltro: representa la difusión del V(V) desde el canal hacia el electrodo poroso
     
-    4) c_mezcla = (Q_ca c̄ + Q_ch c_in − A_seg N₀) / Q, esta ecuación representa el punto de mezcla de las concentraciones en el nodo a la salida del fieltro
+4) c_mezcla = (Q_ca c̄ + Q_ch c_in − A_seg N₀) / Q, esta ecuación representa el punto de mezcla de las concentraciones en el nodo a la salida del fieltro
     
-    5) Q_ca (c_in − c̄) + A_seg N₀ = −i A_seg / F, con esta ecuación representa el balance del electorlito consumido en la descarga y permite evaluar el error de Farday
+5) Q_ca (c_in − c̄) + A_seg N₀ = −i A_seg / F, con esta ecuación representa el balance del electorlito consumido en la descarga y permite evaluar el error de Farday
 
 Pasando con el lazo en sí, se construyó la función "correr_celda()" que incluye las ecuaciones necesarias para la segmentación del eje vertical en Ny bloques 1D. A continuación, se presentan las ecuaciones en cuestión:
-    1) c_in,j+1 = c_mezcla,j, esta es la ecuación de acoplamiento presentada al inicio de esta sección; permite la conexión en serie de los Ny segmentos
 
-    2) V_j = V = 1,05 V, esta ecuación representa el supuesto de voltaje constante en todos los segmentos del eje vertical (uso de placas conductoras)
+1) c_in,j+1 = c_mezcla,j, esta es la ecuación de acoplamiento presentada al inicio de esta sección; permite la conexión en serie de los Ny segmentos
 
-    3) I_total = Σⱼ iⱼ · A_seg, esta ecuación representa la corriente total generada por la celda; depende de la densidad de corriente generada en cada segmento
+2) V_j = V = 1,05 V, esta ecuación representa el supuesto de voltaje constante en todos los segmentos del eje vertical (uso de placas conductoras)
 
-    4) ī = I_total / (Ny · A_seg), esta ecuación corresponde a la densidad de corriente promedio en la celda
+3) I_total = Σⱼ iⱼ · A_seg, esta ecuación representa la corriente total generada por la celda; depende de la densidad de corriente generada en cada segmento
+
+4) ī = I_total / (Ny · A_seg), esta ecuación corresponde a la densidad de corriente promedio en la celda
     
-    5) y_j = (j + ½) H / Ny, esta ecuación se utiliza para graficar la densidad de corriente en función de la posición en el eje vertical 
+5) y_j = (j + ½) H / Ny, esta ecuación se utiliza para graficar la densidad de corriente en función de la posición en el eje vertical 
 
-    6) X_V5 = (c_V5,entrada − c_V5,salida) / c_V5,entrada, esta ecuación representa la conversión del V(V) durante la descarga
+6) X_V5 = (c_V5,entrada − c_V5,salida) / c_V5,entrada, esta ecuación representa la conversión del V(V) durante la descarga
 
-    7) error total = |Q (c_V5,in − c_V5,out) − Σ(−iⱼ A_seg / F)| / |Σ(−iⱼ A_seg / F)|, tal como se definió en anteriormente, esta ecuación representa el balance de V(V) y corresponde al error de Farday
+7) error total = |Q (c_V5,in − c_V5,out) − Σ(−iⱼ A_seg / F)| / |Σ(−iⱼ A_seg / F)|, tal como se definió en anteriormente, esta ecuación representa el balance de V(V) y corresponde al error de Farday
 
 ## Ecuaciones con la operación galvanostática ##
 
@@ -240,10 +247,10 @@ Para lograr esto, lo primero que se hace es buscar un tramo en que la función g
 
 # REFERENCIAS BIBLIOGRÁFICAS #
 
-(1) Barros, J.; Huerta, F.; Pino-Muñoz, C. A. Dynamic Water Transport and the Impact of Membrane Structural Changes in H₂-X Flow Batteries. Manuscrito enviado para publicación, 2026.
+1. Barros, J.; Huerta, F.; Pino-Muñoz, C. A. Dynamic Water Transport and the Impact of Membrane Structural Changes in H₂-X Flow Batteries. Manuscrito enviado para publicación, 2026.
 
-(2) Muñoz, C. A. P.; Dewage, H. H.; Yufit, V.; Brandon, N. P. A Unit Cell Model of a Regenerative Hydrogen-Vanadium Fuel Cell. J. Electrochem. Soc. 2017, 164 (14), F1717–F1732. https://doi.org/10.1149/2.1431714jes
+2. Muñoz, C. A. P.; Dewage, H. H.; Yufit, V.; Brandon, N. P. A Unit Cell Model of a Regenerative Hydrogen-Vanadium Fuel Cell. J. Electrochem. Soc. 2017, 164 (14), F1717–F1732. https://doi.org/10.1149/2.1431714jes
 
 # DECLARACIÓN DE IA #
 
-La declaración respecto al uso de IA en este archivo se encuentra documento en el archivo README.md según las instrucciones de la rúbrica.
+La declaración respecto al uso de IA en este archivo se encuentra documento en el archivo [README.md](README.md) según las instrucciones de la rúbrica.
